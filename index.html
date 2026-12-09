@@ -39,6 +39,8 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.6}
+body{padding-top:calc(113px + env(safe-area-inset-top,0px))}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--blanco)}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--naranjo);outline-offset:3px}
@@ -48,7 +50,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.0
 .etiqueta{font-family:var(--f-dato);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
 
 /* Encabezado */
-.cabecera{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--blanco);border-bottom:1px solid var(--linea)}
+.cabecera{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:20;background:var(--blanco);border-bottom:1px solid var(--linea)}
 .cabecera .marco{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
 .logo{display:block;line-height:0}.logo img{height:92px;width:auto;transition:height .25s ease}.cabecera.compacta .logo img{height:54px}.cabecera .marco{transition:padding .25s ease}.cabecera.compacta .marco{padding-block:6px}
 .menu{display:flex;gap:28px;align-items:center;font-weight:500;font-size:15px}
@@ -56,7 +58,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.0
 .menu a:hover{color:var(--naranjo-texto)}
 .menu .boton{background:var(--naranjo);color:var(--blanco);padding:9px 16px;border-radius:2px}
 .menu .boton:hover{background:var(--naranjo-texto);color:var(--blanco)}
-@media (max-width:760px){.menu a:not(.boton){display:none}.logo img{height:68px}.cabecera.compacta .logo img{height:44px}}
+@media (max-width:760px){body{padding-top:calc(89px + env(safe-area-inset-top,0px))}html{scroll-padding-top:calc(62px + env(safe-area-inset-top,0px))}.menu a:not(.boton){display:none}.logo img{height:68px}.cabecera.compacta .logo img{height:44px}}
 
 /* Portada */
 .portada{position:relative;color:var(--blanco);background:var(--gris-oscuro);overflow:hidden}
@@ -340,7 +342,7 @@ section{padding-block:clamp(64px,8vw,104px)}
 footer a{color:#DCE2E5}
 
 /* Aparición suave */
-@media (prefers-reduced-motion:no-preference){.revela{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.revela.visto{opacity:1;transform:none}}
+/* Sin efecto de aparición: todo el contenido visible siempre (sin espacios en blanco al bajar) */
 
 /* Contacto */
 .contacto-sec{background:var(--naranjo);color:var(--blanco)}
@@ -812,6 +814,10 @@ footer .marco{display:flex;flex-wrap:wrap;justify-content:space-between;align-it
   </div>
 </dialog>
 <script>
+// Siempre abrir arriba (sin recordar la posición anterior ni un #ancla viejo)
+(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+function arriba(){if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}window.scrollTo(0,0)}
+arriba();window.addEventListener('load',function(){arriba();setTimeout(function(){document.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager'})},400)});window.addEventListener('pageshow',function(e){if(e.persisted)arriba()});})();
 (function(){var c=document.querySelector('.cabecera');if(!c)return;function f(){c.classList.toggle('compacta',window.scrollY>60)}window.addEventListener('scroll',f,{passive:true});f()})();
 document.querySelectorAll('.copiar').forEach(function(b){
   b.addEventListener('click', function(){
@@ -858,7 +864,7 @@ abrirComuna(0,false);
     cifras.forEach(function(c){if(!c.el)return;var t0=null;function paso(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200);c.el.textContent=c.fmt(Math.round(c.fin*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(paso)}requestAnimationFrame(paso)});
   })},{threshold:.4});
   var fr=document.querySelector('.franja'); if(fr) io.observe(fr);
-  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io2.unobserve(e.target)}})},{threshold:.12});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io2.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px 35% 0px'});
   document.querySelectorAll('.titulo-seccion,.obra,.reg,.sum,.noticia,.tipo').forEach(function(el){el.classList.add('revela');io2.observe(el)});
 })();
 
