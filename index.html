@@ -75,12 +75,12 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.0
 
 /* Franja de datos */
 .franja{background:var(--gris);color:var(--blanco)}
-.franja .marco{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-block:0}
+.franja .marco{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding-block:0}
 .dato{padding:22px 20px;border-left:1px solid rgba(255,255,255,.18)}
 .dato:first-child{border-left:0;padding-left:0}
 .dato b{display:block;font-family:var(--f-display);font-size:22px;font-weight:700;font-stretch:105%}
 .dato span{font-size:14px;color:#DCE2E5}
-@media (max-width:860px){.franja .marco{grid-template-columns:1fr 1fr}.dato{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.18)}.dato:nth-child(-n+2){border-top:0}}
+@media (max-width:860px){.franja .marco{grid-template-columns:1fr 1fr}.dato{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.18)}.dato:nth-child(-n+2){border-top:0}.dato:nth-child(3){grid-column:1/-1}}
 
 /* Secciones */
 section{padding-block:clamp(64px,8vw,104px)}
@@ -97,6 +97,32 @@ section{padding-block:clamp(64px,8vw,104px)}
 .servicio p{margin:0;font-size:15.5px;color:var(--suave)}
 @media (max-width:980px){.servicios{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.servicios{grid-template-columns:1fr}}
+
+
+/* Hitos: registros SERVIU y Suralis, cada uno por separado */
+.hitos-sec{padding-block:56px 8px}
+.hito{display:grid;grid-template-columns:auto 1fr;gap:28px 36px;align-items:center;padding:34px 36px;margin-bottom:22px;border-radius:2px;min-width:0}
+.hito-serviu{background:var(--gris-oscuro);color:var(--blanco)}
+.hito-suralis{background:var(--blanco);color:var(--tinta);border:1px solid var(--linea);border-top:6px solid var(--naranjo)}
+.sello{width:150px;height:150px;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1}
+.sello b{font-family:var(--f-display);font-size:58px;font-weight:800;font-stretch:105%;display:block}
+.sello small{font-family:var(--f-dato);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;display:block}
+.hito-serviu .sello{border:3px solid var(--naranjo);color:var(--blanco)}
+.hito-serviu .sello b{color:var(--naranjo)}
+.hito-suralis .sello{background:var(--naranjo);color:var(--blanco)}
+.hito .etiqueta{display:block;margin-bottom:8px}
+.hito-serviu .etiqueta{color:#FFB48A}
+.hito-suralis .etiqueta{color:var(--naranjo-texto)}
+.hito h3{font-size:clamp(24px,3.2vw,34px);font-stretch:104%;margin-bottom:12px}
+.hito-suralis h3{color:var(--gris-oscuro)}
+.hito p{margin:0 0 12px;font-size:16px;max-width:62ch}
+.hito-serviu p{color:#DCE2E5}
+.hito-suralis p{color:var(--suave)}
+.hito ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.hito li{font-size:14px;padding:6px 12px;border-radius:2px}
+.hito-serviu li{background:rgba(255,255,255,.1);color:var(--blanco)}
+.hito-suralis li{background:var(--papel);color:var(--gris-oscuro)}
+@media (max-width:760px){.hito{grid-template-columns:1fr;padding:26px 22px;gap:18px}.sello{width:112px;height:112px}.sello b{font-size:44px}}
 
 /* Registros */
 .registros{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
@@ -370,9 +396,31 @@ footer .marco{display:flex;flex-wrap:wrap;justify-content:space-between;align-it
       <div class="dato"><b>+140 obras</b><span>Terminadas desde 2015, públicas y privadas</span></div>
       <div class="dato"><b>+100 personas</b><span>Equipo propio en obra y oficina</span></div>
       <div class="dato"><b>+$10.000 millones</b><span>Vendidos en los últimos 10 años</span></div>
-      <div class="dato"><b>SERVIU · Suralis</b><span>Contratista vigente y autorizado clase B</span></div>
     </div>
   </div>
+
+  <section class="hitos-sec" id="registros" aria-label="Registros de contratista">
+    <div class="marco">
+      <article class="hito hito-serviu revela">
+        <div class="sello" aria-hidden="true"><b>4.ª</b><small>Categoría</small></div>
+        <div>
+          <span class="etiqueta">Contratista vigente SERVIU · MINVU</span>
+          <h3>Registro Nacional de Contratistas MINVU, 4.ª categoría</h3>
+          <p>Inscritos y vigentes para ejecutar obras SERVIU y MINVU. Rol 10-581, SEREMI MINVU Los Lagos, vigente hasta el 8 de marzo de 2030.</p>
+          <ul><li>A1 Viviendas</li><li>A2 Edificios</li><li>B1 Obras viales</li><li>B2 Obras sanitarias</li></ul>
+        </div>
+      </article>
+      <article class="hito hito-suralis revela">
+        <div class="sello" aria-hidden="true"><b>B</b><small>Clase</small></div>
+        <div>
+          <span class="etiqueta">Contratista autorizado Suralis</span>
+          <h3>Contratistas Clase B de Suralis</h3>
+          <p>Aprobados en el Registro de Contratistas Particulares de Suralis, Categoría B, período 2027. Ejecutamos y tramitamos conexiones para viviendas, loteos y locales comerciales.</p>
+          <ul><li>Arranques de agua potable (AP)</li><li>Uniones domiciliarias (UD)</li><li>Conexiones y empalmes a redes de Suralis</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <section id="servicios">
     <div class="marco">
@@ -401,20 +449,6 @@ footer .marco{display:flex;flex-wrap:wrap;justify-content:space-between;align-it
           <span class="num">Conservación</span>
           <h3>Mantención y mejoramiento</h3>
           <p>Cubiertas, envolventes, recintos educacionales y edificios institucionales en uso.</p>
-        </article>
-      </div>
-      <div class="registros" id="registros">
-        <article class="reg">
-          <span class="etiqueta">Contratista vigente SERVIU · MINVU</span>
-          <h3>Registro Nacional de Contratistas, 4.ª categoría</h3>
-          <ul><li>A1 Viviendas</li><li>A2 Edificios que no constituyen viviendas</li><li>B1 Obras viales</li><li>B2 Obras sanitarias</li></ul>
-          <p>Rol 10-581, SEREMI MINVU Los Lagos. Inscripción vigente hasta el 8 de marzo de 2030.</p>
-        </article>
-        <article class="reg">
-          <span class="etiqueta">Contratista autorizado Suralis</span>
-          <h3>Registro de Contratistas Particulares, Categoría B</h3>
-          <ul><li>Arranques de agua potable (AP)</li><li>Uniones domiciliarias de alcantarillado (UD)</li><li>Conexiones y empalmes a redes públicas en operación de Suralis</li></ul>
-          <p>Inscripción en Categoría B aprobada por Suralis para el período 2027. Ejecutamos y tramitamos conexiones para viviendas, loteos y locales comerciales.</p>
         </article>
       </div>
     </div>
