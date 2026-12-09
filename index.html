@@ -810,7 +810,7 @@ document.querySelectorAll('.pin').forEach(function(p){
   p.addEventListener('click',function(){abrirComuna(p.getAttribute('data-i'),true)});
   p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirComuna(p.getAttribute('data-i'),true)}});
 });
-abrirComuna(0,true);
+abrirComuna(0,false);
 // Cifras que cuentan y aparición suave
 (function(){
   var quieto=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
