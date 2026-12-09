@@ -50,13 +50,13 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.0
 /* Encabezado */
 .cabecera{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--blanco);border-bottom:1px solid var(--linea)}
 .cabecera .marco{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
-.logo img{height:46px;width:auto}
+.logo{display:block;line-height:0}.logo img{height:92px;width:auto;transition:height .25s ease}.cabecera.compacta .logo img{height:54px}.cabecera .marco{transition:padding .25s ease}.cabecera.compacta .marco{padding-block:6px}
 .menu{display:flex;gap:28px;align-items:center;font-weight:500;font-size:15px}
 .menu a{text-decoration:none;color:var(--gris-oscuro)}
 .menu a:hover{color:var(--naranjo-texto)}
 .menu .boton{background:var(--naranjo);color:var(--blanco);padding:9px 16px;border-radius:2px}
 .menu .boton:hover{background:var(--naranjo-texto);color:var(--blanco)}
-@media (max-width:760px){.menu a:not(.boton){display:none}.logo img{height:38px}}
+@media (max-width:760px){.menu a:not(.boton){display:none}.logo img{height:68px}.cabecera.compacta .logo img{height:44px}}
 
 /* Portada */
 .portada{position:relative;color:var(--blanco);background:var(--gris-oscuro);overflow:hidden}
@@ -331,14 +331,14 @@ footer a{color:#DCE2E5}
 
 /* Pie */
 footer{background:var(--tinta);color:#AEB8BE;font-size:14px}
-footer .marco{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:26px}
+footer .marco{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;padding-block:32px}.logo-pie{flex-basis:100%;line-height:0;margin-bottom:8px}.logo-pie img{height:96px;width:auto}
 </style>
 </head>
 <body>
 
 <header class="cabecera">
   <div class="marco">
-    <a class="logo" href="#inicio" aria-label="Navinco, ir al inicio"><img src="img/logo-navinco.png" width="600" height="399" alt="Navinco Ingeniería y Construcción"></a>
+    <a class="logo" href="#inicio" aria-label="Navinco, ir al inicio"><img src="img/logo-navinco.png" width="553" height="349" alt="Navinco Ingeniería y Construcción"></a>
     <nav class="menu" aria-label="Secciones">
       <a href="#servicios">Servicios</a>
       <a href="#obras">Obras</a>
@@ -757,6 +757,7 @@ footer .marco{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px
 
 <footer>
   <div class="marco">
+    <a class="logo-pie" href="#inicio" aria-label="Navinco, volver al inicio"><img src="img/logo-navinco-blanco.png" width="553" height="349" alt="Navinco Ingeniería y Construcción" loading="lazy"></a>
     <span>Navinco Ingeniería y Construcción SpA · RUT 76.516.765-5</span>
     <span>Freire 1235, Osorno, Chile · <a href="https://www.linkedin.com/company/navinco" target="_blank" rel="noopener">LinkedIn</a> · <a href="#trabaja">Trabaja con nosotros</a></span>
   </div>
@@ -773,6 +774,7 @@ footer .marco{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px
   </div>
 </dialog>
 <script>
+(function(){var c=document.querySelector('.cabecera');if(!c)return;function f(){c.classList.toggle('compacta',window.scrollY>60)}window.addEventListener('scroll',f,{passive:true});f()})();
 document.querySelectorAll('.copiar').forEach(function(b){
   b.addEventListener('click', function(){
     var t = b.getAttribute('data-copiar');
