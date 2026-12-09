@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="es-CL">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="img/logo-navinco.png">
+<link rel="canonical" href="https://navinco.cl/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navinco.cl/">
+<meta property="og:title" content="Navinco Ingeniería y Construcción">
+<meta property="og:description" content="Obras públicas y privadas en Osorno y la Región de Los Lagos desde 2015. Cotiza tu proyecto.">
+<meta property="og:locale" content="es_CL">
+<meta property="og:image" content="https://navinco.cl/img/hero-osorno-college.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Navinco Ingeniería y Construcción</title>
+<meta name="description" content="Navinco Ingeniería y Construcción SpA. Obras públicas y privadas en Osorno y la Región de Los Lagos desde 2015.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: letrero de obra. Bandas a todo el ancho en gris Navinco; cada obra se presenta como su ficha de letrero (obra, mandante, año, comuna). Un solo look claro, deliberado. */
+:root{
+  color-scheme: light;
+  --gris: #51626F;          /* gris corporativo (RGB 81 98 111) */
+  --gris-oscuro: #2E3A43;
+  --naranjo: #FF6319;       /* naranjo corporativo (RGB 255 99 25) */
+  --naranjo-texto: #C9440A; /* naranjo legible sobre fondo claro */
+  --papel: #F3F4F2;
+  --blanco: #FFFFFF;
+  --tinta: #1E262C;
+  --suave: #5B6770;
+  --linea: #D5DADC;
+  --f-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-texto: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-dato: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --ancho: 1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--blanco)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--naranjo);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+.marco{max-width:var(--ancho);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.05}
+.etiqueta{font-family:var(--f-dato);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+
+/* Encabezado */
+.cabecera{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--blanco);border-bottom:1px solid var(--linea)}
+.cabecera .marco{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.logo img{height:46px;width:auto}
+.menu{display:flex;gap:28px;align-items:center;font-weight:500;font-size:15px}
+.menu a{text-decoration:none;color:var(--gris-oscuro)}
+.menu a:hover{color:var(--naranjo-texto)}
+.menu .boton{background:var(--naranjo);color:var(--blanco);padding:9px 16px;border-radius:2px}
+.menu .boton:hover{background:var(--naranjo-texto);color:var(--blanco)}
+@media (max-width:760px){.menu a:not(.boton){display:none}.logo img{height:38px}}
+
+/* Portada */
+.portada{position:relative;color:var(--blanco);background:var(--gris-oscuro);overflow:hidden}
+.portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,38,44,.92) 0%,rgba(30,38,44,.75) 45%,rgba(30,38,44,.15) 100%)}
+.portada .marco{position:relative;z-index:1;padding-block:clamp(72px,11vw,140px) clamp(56px,8vw,104px)}
+.portada .etiqueta{color:var(--naranjo)}
+.portada h1{font-size:clamp(34px,6.4vw,80px);font-weight:800;font-stretch:112%;max-width:13ch;margin-top:18px;letter-spacing:-.01em}
+.portada p{max-width:52ch;font-size:clamp(17px,1.6vw,20px);margin:24px 0 0;color:#E4E8EA}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-block;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:2px;font-size:16px}
+.btn-primario{background:var(--naranjo);color:var(--blanco)}
+.btn-primario:hover{background:var(--naranjo-texto)}
+.btn-linea{border:1.5px solid rgba(255,255,255,.6);color:var(--blanco)}
+.btn-linea:hover{border-color:var(--blanco)}
+
+/* Franja de datos */
+.franja{background:var(--gris);color:var(--blanco)}
+.franja .marco{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-block:0}
+.dato{padding:22px 20px;border-left:1px solid rgba(255,255,255,.18)}
+.dato:first-child{border-left:0;padding-left:0}
+.dato b{display:block;font-family:var(--f-display);font-size:22px;font-weight:700;font-stretch:105%}
+.dato span{font-size:14px;color:#DCE2E5}
+@media (max-width:860px){.franja .marco{grid-template-columns:1fr 1fr}.dato{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.18)}.dato:nth-child(-n+2){border-top:0}}
+
+/* Secciones */
+section{padding-block:clamp(64px,8vw,104px)}
+.titulo-seccion{display:grid;gap:14px;margin-bottom:44px;max-width:720px}
+.titulo-seccion .etiqueta{color:var(--naranjo-texto)}
+.titulo-seccion h2{font-size:clamp(32px,4vw,48px);font-weight:750;font-stretch:108%;color:var(--gris-oscuro)}
+.titulo-seccion p{margin:0;color:var(--suave);max-width:60ch}
+
+/* Servicios */
+.servicios{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea)}
+.servicio{background:var(--blanco);padding:28px 24px 30px;display:grid;gap:12px;align-content:start}
+.servicio .num{font-family:var(--f-dato);font-size:13px;color:var(--naranjo-texto)}
+.servicio h3{font-size:21px;font-weight:700;font-stretch:104%;color:var(--gris-oscuro)}
+.servicio p{margin:0;font-size:15.5px;color:var(--suave)}
+@media (max-width:980px){.servicios{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.servicios{grid-template-columns:1fr}}
+
+/* Registros */
+.registros{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.reg{background:var(--blanco);border:1px solid var(--linea);border-left:6px solid var(--naranjo);padding:22px 24px;display:grid;gap:10px;align-content:start;min-width:0}
+.reg .etiqueta{color:var(--naranjo-texto);font-size:11.5px}
+.reg h3{font-size:22px;color:var(--gris-oscuro);font-stretch:104%}
+.reg p{margin:0;font-size:15.5px;color:var(--suave)}
+.reg ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.reg li::before{content:"▸ ";color:var(--naranjo-texto)}
+@media (max-width:760px){.registros{grid-template-columns:1fr}}
+
+/* Obras: ficha de letrero */
+.obras-sec{background:var(--blanco)}
+.obras{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.obra{display:grid;grid-template-rows:auto 1fr;min-width:0}
+.obra figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--papel)}
+.obra figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.obra:hover figure img{transform:scale(1.03)}
+.letrero{border:1px solid var(--linea);border-top:5px solid var(--naranjo);padding:18px 20px 20px;display:grid;gap:14px;align-content:start}
+.letrero h3{font-size:20px;font-weight:700;font-stretch:104%;color:var(--gris-oscuro);line-height:1.15}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14.5px}
+.ficha dt{font-family:var(--f-dato);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);padding-top:3px}
+.ficha dd{margin:0;min-width:0}
+@media (max-width:980px){.obras{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.obras{grid-template-columns:1fr}}
+
+/* Antes y después */
+.antesdespues{margin-top:64px;display:grid;grid-template-columns:1fr minmax(0,460px);gap:40px;align-items:center;border-top:1px solid var(--linea);padding-top:40px}
+.ad-texto{display:grid;gap:12px}
+.ad-texto .etiqueta{color:var(--naranjo-texto)}
+.ad-texto h3{font-size:clamp(24px,3vw,34px);color:var(--gris-oscuro);font-stretch:106%}
+.ad-texto p{margin:0;color:var(--suave);max-width:52ch}
+.ad-ayuda{font-family:var(--f-dato);font-size:12.5px!important;letter-spacing:.08em;text-transform:uppercase}
+.ad-visor{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--papel);touch-action:pan-y}
+.ad-visor img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad-antes{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ad-linea{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--blanco);box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
+.ad-linea::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--naranjo);border:3px solid var(--blanco)}
+.ad-rotulo{position:absolute;top:12px;font:500 12px var(--f-dato);letter-spacing:.1em;text-transform:uppercase;background:rgba(30,38,44,.75);color:#fff;padding:5px 9px}
+.ad-r1{left:12px}.ad-r2{right:12px}
+.ad-visor input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ad-visor:has(input:focus-visible){outline:3px solid var(--naranjo);outline-offset:3px}
+@media (max-width:860px){.antesdespues{grid-template-columns:1fr}}
+
+/* En ejecución */
+.ejecucion{margin-top:64px;border-top:1px solid var(--linea);padding-top:32px;display:grid;grid-template-columns:240px 1fr;gap:28px}
+.ejecucion h3{font-size:22px;color:var(--gris-oscuro);font-stretch:106%}
+.ejecucion ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.ejecucion li{padding:12px 0;border-bottom:1px solid var(--linea);display:flex;justify-content:space-between;gap:16px;font-size:15.5px}
+.ejecucion li span{color:var(--suave);font-size:14px;text-align:right;white-space:nowrap}
+.ejecucion li span b{display:block;color:var(--gris-oscuro);font-family:var(--f-dato);font-weight:500}
+@media (max-width:860px){.ejecucion{grid-template-columns:1fr}.ejecucion ul{grid-template-columns:1fr}}
+
+/* Experiencia certificada */
+.experiencia{margin-top:64px;border-top:1px solid var(--linea);padding-top:32px;display:grid;gap:24px}
+.exp-cab{display:grid;gap:8px;max-width:720px}
+.exp-cab .etiqueta{color:var(--naranjo-texto)}
+.exp-cab h3{font-size:clamp(22px,2.6vw,30px);color:var(--gris-oscuro);font-stretch:106%}
+.exp-cab p{margin:0;color:var(--suave);font-size:15px}
+.exp-cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea)}
+.cifra{background:var(--blanco);padding:22px 20px;display:grid;gap:6px;align-content:start}
+.cifra b{font-family:var(--f-display);font-size:clamp(26px,3vw,36px);font-weight:800;font-stretch:108%;color:var(--naranjo-texto);line-height:1}
+.cifra span{font-size:14.5px;color:var(--suave)}
+@media (max-width:860px){.exp-cifras{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.exp-cifras{grid-template-columns:1fr}}
+
+/* Registro de obras */
+.registro{margin-top:64px;border-top:1px solid var(--linea);padding-top:32px}
+.registro h3{font-size:22px;color:var(--gris-oscuro);font-stretch:106%;margin-bottom:6px}
+.registro .nota{font-size:14px;color:var(--suave);margin:0 0 18px}
+.tabla-scroll{overflow-x:auto}
+.registro table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.registro th{font-family:var(--f-dato);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);text-align:left;font-weight:500;padding:8px 10px;border-bottom:2px solid var(--gris)}
+.registro td{padding:10px;border-bottom:1px solid var(--linea);vertical-align:top}
+.registro td.m,.registro th.m{text-align:right;font-family:var(--f-dato);font-size:14px;white-space:nowrap}
+.registro td.a{font-family:var(--f-dato);font-size:14px;color:var(--suave)}
+.registro .total td{font-weight:600;border-bottom:0;border-top:2px solid var(--gris)}
+.anteriores{margin:20px 0 0;font-size:14.5px;color:var(--suave);max-width:none}
+
+/* Noticias */
+.noticias{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.noticia{display:grid;gap:10px;align-content:start;border-top:3px solid var(--naranjo);padding-top:14px;min-width:0}
+.noticia .etiqueta{color:var(--suave);font-size:11.5px}
+.noticia h3{font-size:19px;color:var(--gris-oscuro);font-stretch:104%;line-height:1.2}
+.noticia p{margin:0;font-size:15px;color:var(--suave)}
+.noticia a{font-size:14px;font-weight:600;color:var(--naranjo-texto);text-decoration:none}
+.noticia a:hover{text-decoration:underline}
+@media (max-width:980px){.noticias{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.noticias{grid-template-columns:1fr}}
+
+/* Galería por obra */
+.abrir-galeria{all:unset;display:block;width:100%;height:100%;position:relative;cursor:zoom-in}
+.abrir-galeria:focus-visible{outline:3px solid var(--naranjo);outline-offset:-3px}
+.ver-fotos{position:absolute;right:10px;bottom:10px;background:rgba(30,38,44,.78);color:#fff;font:500 12px var(--f-dato);letter-spacing:.06em;padding:6px 10px;border-radius:999px;pointer-events:none}
+.visor{border:0;padding:0;margin:auto;max-width:min(1100px,100vw);width:100%;max-height:100vh;background:transparent;overflow:visible}
+.visor::backdrop{background:rgba(14,18,22,.92)}
+.visor-caja{position:relative;display:grid;gap:10px;padding:56px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px))}
+.visor img{width:100%;max-height:calc(100vh - 170px);object-fit:contain;background:#000;touch-action:pan-y}
+.visor-pie{display:flex;justify-content:space-between;gap:12px;color:#E4E8EA;font-size:15px}
+.visor-pie b{font-family:var(--f-display);font-stretch:104%}
+.visor-pie span{font-family:var(--f-dato);font-size:13px;color:#AEB8BE;white-space:nowrap}
+.visor-btn{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.visor-btn:hover{background:rgba(255,255,255,.25)}
+.visor-cerrar{top:6px;right:max(16px,env(safe-area-inset-right,0px))}
+.visor-ant{left:24px;top:45%}.visor-sig{right:24px;top:45%}
+.visor[data-uno] .visor-ant,.visor[data-uno] .visor-sig{display:none}
+
+/* Galería y casas */
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:28px}
+.galeria figure,.casas figure{margin:0;min-width:0}
+.galeria img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.galeria figcaption,.casas figcaption{font-size:13.5px;color:var(--suave);margin-top:8px}
+.casas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.casas img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.casas .casa-grande{grid-column:span 2;grid-row:span 2;align-self:start}
+.casas .casa-grande img{aspect-ratio:4/3}
+@media (max-width:860px){.casas{grid-template-columns:1fr 1fr}.casas .casa-grande{grid-row:auto}}
+@media (max-width:860px){.galeria{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.galeria{grid-template-columns:1fr}.casas{grid-template-columns:1fr}.casas .casa-grande{grid-column:auto}}
+
+/* Mandantes */
+.mandantes-sec{background:var(--gris-oscuro);color:var(--blanco)}
+.mandantes-sec .titulo-seccion h2{color:var(--blanco)}
+.mandantes-sec .titulo-seccion .etiqueta{color:var(--naranjo)}
+.mandantes-sec .titulo-seccion p{color:#C9D1D5}
+.grupos{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.grupo h3{font-family:var(--f-dato);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--naranjo);font-weight:500;margin-bottom:14px}
+.grupo ul{list-style:none;margin:0;padding:0}
+.grupo li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:16px}
+@media (max-width:980px){.grupos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grupos{grid-template-columns:1fr;gap:28px}}
+
+/* Empresa */
+.empresa{display:grid;grid-template-columns:1fr;gap:56px;align-items:start;max-width:900px}
+.empresa p{margin:0 0 18px;max-width:62ch}
+.empresa figure{margin:0}
+.empresa figure img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.empresa figcaption{font-size:13.5px;color:var(--suave);margin-top:10px}
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.pilar{border-top:3px solid var(--gris);padding-top:12px}
+.pilar b{display:block;font-family:var(--f-display);font-stretch:104%;font-size:17px;color:var(--gris-oscuro)}
+.pilar span{font-size:14.5px;color:var(--suave)}
+.firma{margin-top:30px;padding:18px 20px;background:var(--blanco);border:1px solid var(--linea);display:grid;gap:2px}
+.firma b{font-family:var(--f-display);font-size:18px;color:var(--gris-oscuro);font-stretch:104%}
+.firma span{color:var(--suave);font-size:14.5px}
+@media (max-width:860px){.empresa{grid-template-columns:1fr}.empresa figure img{aspect-ratio:4/3}.pilares{grid-template-columns:1fr}}
+
+/* Cotiza */
+.cotiza-sec{background:var(--gris-oscuro);color:var(--blanco)}
+.cotiza-sec .titulo-seccion h2{color:var(--blanco)}
+.cotiza-sec .titulo-seccion .etiqueta{color:var(--naranjo)}
+.cotiza-sec .titulo-seccion p{color:#C9D1D5}
+.tipos{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14)}
+.tipo{background:var(--gris-oscuro);padding:22px 20px;display:grid;gap:8px;align-content:start;text-decoration:none;color:var(--blanco);transition:background .2s}
+.tipo:hover{background:var(--gris)}
+.tipo b{font-family:var(--f-display);font-size:19px;font-stretch:104%;font-weight:700}
+.tipo span{font-size:14.5px;color:#C9D1D5}
+.tipo i{font-style:normal;font-family:var(--f-dato);font-size:12px;color:var(--naranjo);letter-spacing:.08em}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;counter-reset:paso}
+.paso{border-top:3px solid var(--naranjo);padding-top:12px;font-size:15.5px;color:#DCE2E5}
+.paso b{display:block;color:var(--blanco);font-family:var(--f-display);font-size:17px;font-stretch:104%}
+.cotiza-cta{margin-top:36px}
+@media (max-width:980px){.tipos{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.pasos{grid-template-columns:1fr}}
+@media (max-width:460px){.tipos{grid-template-columns:1fr}}
+
+/* Filtros */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:-16px 0 28px}
+.filtro{font:500 14px var(--f-texto);padding:8px 14px;border:1px solid var(--linea);background:var(--blanco);color:var(--gris-oscuro);border-radius:999px;cursor:pointer}
+.filtro:hover{border-color:var(--gris)}
+.filtro.activo{background:var(--gris-oscuro);border-color:var(--gris-oscuro);color:var(--blanco)}
+.obra[hidden]{display:none!important}
+
+/* Mapa */
+.mapa-sec{background:var(--papel);--mar:#C9DCE6}
+.mapa{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start}
+.mapa-svg svg{width:100%;height:auto;max-height:640px}
+.mar-t{font:500 11px var(--f-dato);letter-spacing:.2em;fill:#7C97A6;text-transform:uppercase}
+.pin{cursor:pointer;outline:none}
+.pin circle{fill:var(--naranjo);fill-opacity:.85;stroke:var(--blanco);stroke-width:2;transition:transform .2s,fill-opacity .2s;transform-box:fill-box;transform-origin:center}
+.pin text{font:600 12.5px var(--f-texto);fill:var(--gris-oscuro)}
+.pin:hover circle,.pin:focus-visible circle,.pin.activo circle{fill-opacity:1;transform:scale(1.25)}
+.pin.activo text{fill:var(--naranjo-texto)}
+.comunas{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea)}
+.comunas>li{border-bottom:1px solid var(--linea)}
+.comuna{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:12px;padding:12px 4px;cursor:pointer}
+.comuna b{font-family:var(--f-display);font-stretch:104%;color:var(--gris-oscuro);font-size:17px}
+.comuna span{font-family:var(--f-dato);font-size:13px;color:var(--suave)}
+.comuna:focus-visible{outline:3px solid var(--naranjo);outline-offset:2px}
+.comunas ul{display:none;margin:0 0 12px;padding:0 4px;list-style:none;font-size:15px;color:var(--suave)}
+.comunas ul li::before{content:"▸ ";color:var(--naranjo-texto)}
+.comunas>li.abierta ul{display:block}
+.comunas>li.abierta .comuna b{color:var(--naranjo-texto)}
+@media (max-width:860px){.mapa{grid-template-columns:1fr}.mapa-svg{order:-1;max-width:340px;margin:0 auto}}
+
+/* Trabaja con nosotros */
+.trabaja-sec{background:var(--blanco)}
+.sumate{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sum{border:1px solid var(--linea);border-top:5px solid var(--gris);padding:24px;display:grid;gap:12px;align-content:start;min-width:0}
+.sum .etiqueta{color:var(--naranjo-texto);font-size:11.5px}
+.sum h3{font-size:24px;color:var(--gris-oscuro);font-stretch:106%}
+.sum p{margin:0;color:var(--suave);font-size:15.5px}
+.sum-dato{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--papel);padding:12px 14px}
+.sum-dato .valor{font-weight:600;color:var(--gris-oscuro);overflow-wrap:anywhere;user-select:all}
+.sum-nota{font-size:14px!important}
+@media (max-width:760px){.sumate{grid-template-columns:1fr}}
+
+/* WhatsApp */
+.wsp{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;background:#1F8F4E;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 16px 11px 13px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.wsp svg{width:22px;height:22px}
+.wsp:hover{background:#18763F}
+@media (max-width:460px){.wsp span{display:none}.wsp{padding:12px}}
+footer a{color:#DCE2E5}
+
+/* Aparición suave */
+@media (prefers-reduced-motion:no-preference){.revela{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.revela.visto{opacity:1;transform:none}}
+
+/* Contacto */
+.contacto-sec{background:var(--naranjo);color:var(--blanco)}
+.contacto{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.contacto h2{font-size:clamp(34px,4.6vw,56px);font-weight:800;font-stretch:112%}
+.contacto p{margin:16px 0 0;max-width:44ch;font-size:18px}
+.canales{display:grid;gap:0;background:var(--blanco);color:var(--tinta)}
+.canal{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--linea)}
+.canal:last-child{border-bottom:0}
+.canal .etiqueta{color:var(--suave);font-size:11.5px}
+.canal a,.canal span.valor{font-weight:600;font-size:17px;text-decoration:none;color:var(--gris-oscuro);user-select:all;min-width:0;overflow-wrap:anywhere}
+.copiar{font:500 13px var(--f-texto);background:var(--papel);color:var(--gris-oscuro);border:1px solid var(--linea);border-radius:2px;padding:6px 10px;cursor:pointer}
+.copiar:hover{border-color:var(--gris)}
+@media (max-width:860px){.contacto{grid-template-columns:1fr}}
+@media (max-width:460px){.canal{grid-template-columns:1fr auto}.canal .etiqueta{grid-column:1/-1}}
+
+/* Pie */
+footer{background:var(--tinta);color:#AEB8BE;font-size:14px}
+footer .marco{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:26px}
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="marco">
+    <a class="logo" href="#inicio" aria-label="Navinco, ir al inicio"><img src="img/logo-navinco.png" width="600" height="399" alt="Navinco Ingeniería y Construcción"></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#obras">Obras</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#casas">Casas</a>
+      <a href="#trabaja">Trabaja aquí</a>
+      <a href="#empresa">Empresa</a>
+      <a class="boton" href="#cotiza">Cotiza</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="portada" style="padding-block:0">
+    <img fetchpriority="high" src="img/hero-osorno-college.jpg" width="1920" height="1280" alt="Fachada de vidrio del edificio de la Corporación Educacional Osorno College">
+    <div class="marco">
+      <span class="etiqueta">Osorno · Región de Los Lagos · desde 2015</span>
+      <h1>Construimos obra pública y privada en el sur de Chile</h1>
+      <p>Edificación, obras civiles y urbanización para municipios, servicios públicos y empresas. Cumplimos plazos y entregamos con calidad, de Osorno a Chiloé.</p>
+      <div class="acciones">
+        <a class="btn btn-primario" href="#obras">Ver obras</a>
+        <a class="btn btn-linea" href="#cotiza">Cotiza tu proyecto</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="franja">
+    <div class="marco">
+      <div class="dato"><b>+140 obras</b><span>Terminadas desde 2015, públicas y privadas</span></div>
+      <div class="dato"><b>+100 personas</b><span>Equipo propio en obra y oficina</span></div>
+      <div class="dato"><b>+$10.000 millones</b><span>Vendidos en obras públicas y privadas</span></div>
+      <div class="dato"><b>SERVIU · Suralis</b><span>Contratista vigente y autorizado clase B</span></div>
+    </div>
+  </div>
+
+  <section id="servicios">
+    <div class="marco">
+      <div class="titulo-seccion">
+        <span class="etiqueta">Servicios</span>
+        <h2>Del proyecto a la recepción final</h2>
+        <p>Ejecutamos contratos a suma alzada y por serie de precios unitarios, con equipo propio de oficina técnica, prevención de riesgos y maquinaria.</p>
+      </div>
+      <div class="servicios">
+        <article class="servicio">
+          <span class="num">Edificación pública</span>
+          <h3>Salud, educación y equipamiento comunitario</h3>
+          <p>Centros de día, jardines infantiles, bibliotecas, centros comunitarios y casas de la cultura.</p>
+        </article>
+        <article class="servicio">
+          <span class="num">Edificación privada</span>
+          <h3>Comercio, industria y viviendas</h3>
+          <p>Automotoras, locales comerciales, galpones logísticos e industriales, oficinas, edificios y casas particulares.</p>
+        </article>
+        <article class="servicio">
+          <span class="num">Obras civiles</span>
+          <h3>Urbanización y redes sanitarias</h3>
+          <p>Agua potable, alcantarillado, APR, plantas elevadoras, pavimentos, plazas y espacios públicos.</p>
+        </article>
+        <article class="servicio">
+          <span class="num">Conservación</span>
+          <h3>Mantención y mejoramiento</h3>
+          <p>Cubiertas, envolventes, recintos educacionales y edificios institucionales en uso.</p>
+        </article>
+      </div>
+      <div class="registros" id="registros">
+        <article class="reg">
+          <span class="etiqueta">Contratista vigente SERVIU · MINVU</span>
+          <h3>Registro Nacional de Contratistas, 4.ª categoría</h3>
+          <ul><li>A1 Viviendas</li><li>A2 Edificios que no constituyen viviendas</li><li>B1 Obras viales</li><li>B2 Obras sanitarias</li></ul>
+          <p>Rol 10-581, SEREMI MINVU Los Lagos. Inscripción vigente hasta el 8 de marzo de 2030.</p>
+        </article>
+        <article class="reg">
+          <span class="etiqueta">Contratista autorizado Suralis</span>
+          <h3>Registro de Contratistas Particulares, Categoría B</h3>
+          <ul><li>Arranques de agua potable (AP)</li><li>Uniones domiciliarias de alcantarillado (UD)</li><li>Conexiones y empalmes a redes públicas en operación de Suralis</li></ul>
+          <p>Inscripción en Categoría B aprobada por Suralis para el período 2027. Ejecutamos y tramitamos conexiones para viviendas, loteos y locales comerciales.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="obras" class="obras-sec">
+    <div class="marco">
+      <div class="titulo-seccion">
+        <span class="etiqueta">Obras</span>
+        <h2>Algunas de nuestras obras</h2>
+        <p>Una selección de obras públicas y privadas terminadas en la región. Montos según los contratos publicados en Mercado Público.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar obras">
+        <button type="button" class="filtro activo" data-f="todas">Todas</button>
+        <button type="button" class="filtro" data-f="publica">Obra pública</button>
+        <button type="button" class="filtro" data-f="comercio">Automotoras y comercio</button>
+        <button type="button" class="filtro" data-f="industria">Industria y logística</button>
+      </div>
+      <div class="obras">
+        <article class="obra" data-fotos="img/centro-dia-terminado.jpg|Recinto terminado;img/centro-dia-montaje.jpg|Montaje de estructura metálica" data-tipo="publica">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/centro-dia-terminado.jpg" width="1600" height="1204" alt="Centro de Día para Adultos Mayores de Purranque terminado, fachada de madera y rojo con paneles solares" loading="lazy"><span class="ver-fotos">2 fotos</span></button></figure>
+          <div class="letrero">
+            <h3>Centro de Día para Adultos Mayores</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>I. Municipalidad de Purranque · GORE Los Lagos (FNDR)</dd><dt>Comuna</dt><dd>Purranque</dd><dt>Término</dt><dd>2025 · recepción definitiva 2026</dd><dt>Monto</dt><dd>$1.100 millones (con aumento de obra)</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/mitsubishi-gm-frente.jpg|Sala de ventas, frente;img/mitsubishi-gm-fachada.jpg|Vista lateral" data-tipo="comercio">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/mitsubishi-gm-frente.jpg" width="1280" height="904" alt="Sala de ventas Mitsubishi Motors Guillermo Morales en Osorno, fachada vidriada" loading="lazy"><span class="ver-fotos">2 fotos</span></button></figure>
+          <div class="letrero">
+            <h3>Sala de ventas Mitsubishi Motors Guillermo Morales</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>Automotriz Guillermo Morales</dd><dt>Ubicación</dt><dd>Matta 928, Osorno</dd><dt>Término</dt><dd>2022</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/mg-render.jpg|Render del local MG Motor con fachada roja y vitrina" data-tipo="comercio">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/mg-render.jpg" width="1079" height="1079" alt="Render del local MG Motor con fachada roja y vitrina" loading="lazy"><span class="ver-fotos">Ampliar</span></button></figure>
+          <div class="letrero">
+            <h3>Local MG Motor</h3>
+            <dl class="ficha"><dt>Tipo</dt><dd>Diseño y construcción de automotora</dd><dt>Comuna</dt><dd>Osorno</dd><dt>Año</dt><dd>2023</dd><dt>Imagen</dt><dd>Render del proyecto</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/pasarela-bellavista.jpg|Pasarela sobre el río Rahue;img/pasarela-tablero.jpg|Tablero de rejilla y barandas" data-tipo="publica">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/pasarela-bellavista.jpg" width="1600" height="1204" alt="Pasarela peatonal colgante roja sobre el río Rahue en el Parque Bellavista de Osorno" loading="lazy"><span class="ver-fotos">2 fotos</span></button></figure>
+          <div class="letrero">
+            <h3>Reposición pasarela peatonal colgante Parque Bellavista</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>I. Municipalidad de Osorno</dd><dt>Comuna</dt><dd>Osorno, río Rahue</dd><dt>Término</dt><dd>2024 · recepción definitiva</dd><dt>Monto</dt><dd>$52,1 millones</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/castro-costanero.jpg|Esculturas en el Paseo Costanero de Castro, frente al canal" data-tipo="publica">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/castro-costanero.jpg" width="1152" height="1536" alt="Esculturas en el Paseo Costanero de Castro, frente al canal" loading="lazy"><span class="ver-fotos">Ampliar</span></button></figure>
+          <div class="letrero">
+            <h3>Mejoramiento Paseo Costanero de Castro</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>I. Municipalidad de Castro</dd><dt>Comuna</dt><dd>Castro, Chiloé</dd><dt>Término</dt><dd>2026</dd><dt>Monto</dt><dd>$162,2 millones</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/quellon-paraderos.jpg|Paradero de madera y tejuela con estructura metálica negra en Quellón" data-tipo="publica">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/quellon-paraderos.jpg" width="1152" height="1536" alt="Paradero de madera y tejuela con estructura metálica negra en Quellón" loading="lazy"><span class="ver-fotos">Ampliar</span></button></figure>
+          <div class="letrero">
+            <h3>Reposición paraderos residenciales de Quellón</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>I. Municipalidad de Quellón</dd><dt>Comuna</dt><dd>Quellón, Chiloé</dd><dt>Término</dt><dd>2026</dd><dt>Monto</dt><dd>$199,6 millones</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/osorno-college.jpg|Edificio terminado;img/college-despues.jpg|Fachada después de la remodelación;img/college-antes.jpg|Fachada antes de la remodelación" data-tipo="comercio">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/osorno-college.jpg" width="1066" height="1600" alt="Edificio de la Corporación Educacional Osorno College" loading="lazy"><span class="ver-fotos">3 fotos</span></button></figure>
+          <div class="letrero">
+            <h3>Edificio Corporación Educacional Osorno College</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>Corporación Educacional Masónica de Osorno</dd><dt>Comuna</dt><dd>Osorno</dd><dt>Término</dt><dd>2024</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/peas-puerto-octay.jpg|Vista aérea de la obra PEAS Los Héroes en Puerto Octay" data-tipo="publica">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/peas-puerto-octay.jpg" width="1600" height="900" alt="Vista aérea de la obra PEAS Los Héroes en Puerto Octay" loading="lazy"><span class="ver-fotos">Ampliar</span></button></figure>
+          <div class="letrero">
+            <h3>PEAS Los Héroes, Villa Puerto Octay</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>I. Municipalidad de Puerto Octay</dd><dt>Comuna</dt><dd>Puerto Octay</dd><dt>Término</dt><dd>2024</dd><dt>Monto</dt><dd>$234,2 millones</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/gasco-osorno.jpg|Enlace vial de acceso a la planta Gasco en Osorno" data-tipo="industria">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/gasco-osorno.jpg" width="1600" height="1200" alt="Enlace vial de acceso a la planta Gasco en Osorno" loading="lazy"><span class="ver-fotos">Ampliar</span></button></figure>
+          <div class="letrero">
+            <h3>Enlace vial planta Gasco Osorno</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>Gasco S.A.</dd><dt>Comuna</dt><dd>Osorno</dd><dt>Término</dt><dd>2021</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/blue-galpon.jpg|Acceso con portones enrollables;img/blue-interior.jpg|Interior del centro de distribución" data-tipo="industria">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/blue-galpon.jpg" width="1280" height="960" alt="Galpón azul del centro de distribución de Blue Express con portones enrollables" loading="lazy"><span class="ver-fotos">2 fotos</span></button></figure>
+          <div class="letrero">
+            <h3>Centro de distribución Blue Express</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>Blue Express</dd><dt>Tipo</dt><dd>Galpón logístico</dd><dt>Región</dt><dd>Los Lagos</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/motorwelt-fachada.jpg|Acceso y fachada, hoy Motorwelt;img/moto-taller.jpg|Sala de exhibición y taller;img/moto-taller-2.jpg|Taller con elevadores;img/moto-exterior.jpg|Fachada del taller" data-tipo="comercio">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/motorwelt-fachada.jpg" width="1164" height="1435" alt="Acceso del taller Motorwelt con fachada negra y roja en Argomedo 732, Osorno" loading="lazy"><span class="ver-fotos">4 fotos</span></button></figure>
+          <div class="letrero">
+            <h3>Taller y sala de ventas MotoAventura · Motorwelt</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>MotoAventura (BMW Motorrad)</dd><dt>Ubicación</dt><dd>Argomedo 732, Osorno</dd><dt>Superficie</dt><dd>Taller de 800 m²</dd><dt>Año</dt><dd>2018</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/tecnocid-render.jpg|Render del proyecto;img/tecnocid-estructura.jpg|Estructura metálica en montaje;img/tecnocid-montaje.jpg|Cerchas y marcos;img/tecnocid-radier.jpg|Hormigonado del radier;img/tecnocid-interior.jpg|Galpón terminado, interior" data-tipo="industria">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/tecnocid-render.jpg" width="1600" height="900" alt="Render del galpón Tecnocid con fachada verde y gris" loading="lazy"><span class="ver-fotos">5 fotos</span></button></figure>
+          <div class="letrero">
+            <h3>Galpón industrial Tecnocid</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>Tecnocid</dd><dt>Comuna</dt><dd>Osorno, sector rural norte</dd><dt>Tipo</dt><dd>Galpón de estructura metálica</dd><dt>Superficie</dt><dd>1.200 m²</dd><dt>Año</dt><dd>2021</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/lircay-interior.jpg|Galpón terminado;img/lircay-interior-2.jpg|Interior con portón enrollable;img/lircay-estructura.jpg|Estructura metálica en montaje;img/lircay-galpon.jpg|Montaje de la estructura" data-tipo="industria">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/lircay-interior.jpg" width="1600" height="1200" alt="Interior terminado del galpón Lircay con estructura metálica y tragaluces" loading="lazy"><span class="ver-fotos">4 fotos</span></button></figure>
+          <div class="letrero">
+            <h3>Galpón Lircay</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>Agrícola y Comercial Lircay</dd><dt>Tipo</dt><dd>Galpón industrial</dd><dt>Año</dt><dd>2017</dd></dl>
+          </div>
+        </article>
+        <article class="obra" data-fotos="img/plaza-eucaliptus.jpg|Vista aérea de la Plaza Los Eucaliptus con senderos y plazoletas" data-tipo="publica">
+          <figure><button type="button" class="abrir-galeria" aria-label="Ver fotos de la obra"><img src="img/plaza-eucaliptus.jpg" width="1280" height="960" alt="Vista aérea de la Plaza Los Eucaliptus con senderos y plazoletas" loading="lazy"><span class="ver-fotos">Ampliar</span></button></figure>
+          <div class="letrero">
+            <h3>Mejoramiento Plaza Los Eucaliptus</h3>
+            <dl class="ficha"><dt>Mandante</dt><dd>I. Municipalidad de Osorno (PMU Subdere)</dd><dt>Ubicación</dt><dd>Sector Francke, Osorno · 836 m²</dd><dt>Año</dt><dd>2021</dd></dl>
+          </div>
+        </article>
+      </div>
+
+      <div class="antesdespues">
+        <div class="ad-texto">
+          <span class="etiqueta">Antes y después</span>
+          <h3>Remodelación Edificio Osorno College</h3>
+          <p>Transformamos un edificio deteriorado del centro de Osorno en una sede moderna, con muro cortina de vidrio y revestimiento de paneles compuestos. Término 2024.</p>
+          <p class="ad-ayuda">Desliza la barra para comparar.</p>
+        </div>
+        <div class="ad-visor" style="--pos:50%">
+          <img src="img/college-despues.jpg" width="1200" height="1600" alt="Edificio Osorno College después de la remodelación, fachada de vidrio azul" loading="lazy">
+          <img class="ad-antes" src="img/college-antes.jpg" width="1200" height="1600" alt="Edificio antes de la remodelación, fachada verde deteriorada" loading="lazy">
+          <span class="ad-linea" aria-hidden="true"></span>
+          <span class="ad-rotulo ad-r1">Antes</span><span class="ad-rotulo ad-r2">Después</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+        </div>
+      </div>
+
+      <div class="ejecucion">
+        <h3>En ejecución</h3>
+        <ul>
+          <li>Sala Cuna y Jardín Infantil Inés de Bazán<span><b>$2.629,3 MM</b>JUNJI · Castro</span></li>
+          <li>Red de agua potable, alcantarillado y PEAS Aguas Azules (28 familias)<span><b>$337,1 MM</b>Mun. de Calbuco</span></li>
+          <li>Habilitación Casa Cultural de Purranque (inmueble de 1922)<span><b>$288,6 MM</b>Mun. de Purranque</span></li>
+          <li>Cubierta multicancha Población Moyano (adjudicada · por iniciar)<span><b>$276,6 MM</b>Mun. de Osorno · GORE</span></li>
+          <li>Biblioteca Pública y oficinas municipales (en etapa de término)<span><b>$202,7 MM</b>Mun. de Calbuco</span></li>
+          <li>Área verde Hubach y paraderos urbanos (en etapa de término)<span><b>$88,2 MM</b>Mun. de Río Negro</span></li>
+          <li>Mejoramiento captación APR Pargua<span><b>$61,9 MM</b>Mun. de Calbuco</span></li>
+          <li>Plaza y multicancha Sector Fundación<span><b>$31,9 MM</b>Mun. de San Juan de la Costa</span></li>
+        </ul>
+      </div>
+
+      <div class="experiencia">
+        <div class="exp-cab">
+          <span class="etiqueta">Experiencia certificada</span>
+          <h3>30 obras públicas recibidas y certificadas por sus mandantes</h3>
+          <p>Según certificados de experiencia y actas de recepción de municipios y servicios públicos, 2016–2026.</p>
+        </div>
+        <div class="exp-cifras">
+          <div class="cifra"><b>+10.000 m²</b><span>de obra ejecutada en total</span></div>
+          <div class="cifra"><b>5.900 m²</b><span>de plazas, paseos, ferias, paraderos y pasarelas</span></div>
+          <div class="cifra"><b>1.950 m²</b><span>de edificación pública construida o remodelada: centros comunitarios, de día, escuelas y hogares</span></div>
+          <div class="cifra"><b>2.000 m²</b><span>de cubiertas, pavimentos de accesibilidad y cierres</span></div>
+          <div class="cifra"><b>$3.128 millones</b><span>en obras públicas certificadas</span></div>
+          <div class="cifra"><b>8 mandantes</b><span>municipalidades y servicios públicos que certifican nuestro trabajo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="noticias">
+    <div class="marco">
+      <div class="titulo-seccion">
+        <span class="etiqueta">Noticias</span>
+        <h2>Lo último en obra</h2>
+        <p>Inicios, avances y recepciones de nuestras obras en la región.</p>
+      </div>
+      <figure style="margin:0 0 36px"><img src="img/sanjuan-fundacion.jpg" width="940" height="470" alt="Cierre perimetral provisorio y juegos infantiles en la plaza del Sector Fundación, San Juan de la Costa" loading="lazy" style="width:100%;aspect-ratio:2/1;object-fit:cover"><figcaption style="font-size:13.5px;color:var(--suave);margin-top:10px">Instalación de faena, Plaza y Multicancha Sector Fundación, San Juan de la Costa (diciembre 2026).</figcaption></figure>
+      <div class="noticias">
+        <article class="noticia"><span class="etiqueta">Diciembre 2026 · San Juan de la Costa</span><h3>Iniciamos la Plaza y Multicancha Sector Fundación</h3><p>Instalamos la faena y el cierre provisorio para que la comunidad siga usando los senderos con seguridad mientras recuperamos este espacio de juego y deporte.</p><a href="https://www.linkedin.com/company/navinco" target="_blank" rel="noopener">LinkedIn de Navinco →</a></article>
+        <article class="noticia"><span class="etiqueta">Diciembre 2026 · Purranque</span><h3>Recepción definitiva del Centro de Día para Adultos Mayores</h3><p>Cerramos una obra emblemática, financiada por el Gobierno Regional de Los Lagos a través del FNDR, con la Municipalidad de Purranque como unidad técnica.</p><a href="https://www.linkedin.com/company/navinco" target="_blank" rel="noopener">LinkedIn de Navinco →</a></article>
+        <article class="noticia"><span class="etiqueta">Noviembre 2026 · Osorno</span><h3>Adjudicada la cubierta de la multicancha de Población Moyano</h3><p>El Concejo Municipal de Osorno aprobó la adjudicación a Navinco de la techumbre de la multicancha, con un plazo de 90 días corridos.</p><a href="https://www.quintadimension.cl/2026/11/20/adjudican-proyecto-para-construir-cubierta-en-multicancha-de-poblacion-moyano/" target="_blank" rel="noopener">Quinta Dimensión →</a></article>
+        <article class="noticia"><span class="etiqueta">2026 · Castro</span><h3>Jardín Infantil Inés de Bazán supera el 50 % de avance</h3><p>JUNJI reactivó la construcción de la sala cuna y jardín infantil en Castro y nos entregó el terreno para terminarla.</p><a href="https://www.semanariolocal.cl/?p=37599" target="_blank" rel="noopener">Semanario Local →</a></article>
+        <article class="noticia"><span class="etiqueta">Septiembre 2026 · Calbuco</span><h3>Agua potable y alcantarillado para 28 familias de Aguas Azules</h3><p>Con la entrega de terreno comenzó la extensión de redes de agua potable y alcantarillado, con una planta elevadora de aguas servidas.</p><a href="https://www.linkedin.com/company/navinco" target="_blank" rel="noopener">LinkedIn de Navinco →</a></article>
+        <article class="noticia"><span class="etiqueta">Junio 2026 · Chiloé y Río Negro</span><h3>Tres recepciones provisorias en simultáneo</h3><p>Entregamos la Escuela Río Negro, el Paseo Costanero de Castro y los paraderos residenciales de Quellón, tres obras ejecutadas al mismo tiempo en distintas ciudades.</p><a href="https://www.linkedin.com/company/navinco" target="_blank" rel="noopener">LinkedIn de Navinco →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="mapa" class="mapa-sec">
+    <div class="marco mapa">
+      <div>
+        <div class="titulo-seccion">
+          <span class="etiqueta">Dónde construimos</span>
+          <h2>De Valdivia a Quellón</h2>
+          <p>Más de 140 obras en 14 comunas del sur de Chile, la mayoría en Osorno. Toca una comuna para ver qué hicimos ahí.</p>
+        </div>
+        <ol class="comunas">
+          <li data-i="0"><button type="button" class="comuna"><b>Osorno</b><span>+100 obras</span></button><ul><li>Automotoras: Mitsubishi y Chery Guillermo Morales, MG, Exeed, Difor San Mateo, Ditec</li><li>Edificio Osorno College y Edificio Matta, etapas I y II</li><li>Planta Gasco: enlace vial, acceso y certificación de gas</li><li>Hormisur: oficinas y comedores</li><li>Lácteos Osorno: sala de calderas</li><li>Laboratorio Osorno: cerco</li><li>Blue Express: centro de distribución, racks e iluminación</li><li>MotoAventura · Motorwelt: taller de 800 m², sala de ventas y posventa</li><li>Comercial Climent: remodelación Lynch, acceso Rahue, bodega 215</li><li>Ferretería Hess y Buschmann</li><li>Galpones Tecnocid, Lircay, Patagonia, Las Quemas, Loebel y otros</li><li>Planta Bendix y Sanifum</li><li>Estadio Español</li><li>Pasarela Suralis sobre el río Rahue</li><li>Estructuras metálicas Hospital Base Osorno</li><li>Cubiertas edificios Servicio de Salud Osorno</li><li>Centros comunitarios Eduardo Frei y Los Arrayanes</li><li>Feria Rahue</li><li>Pasarela colgante Parque Bellavista</li><li>Plazas Los Eucaliptus y Toledo</li><li>Sala veterinaria y canil municipal</li><li>Liceo Rahue y Liceo Eleuterio Ramírez (calefacción)</li><li>Escuelas Claudio Arrau, Señora de Socorros, Francisco Valdés, Santa Rosa, Efraín Campana y Lago Rupanco</li><li>Gas en establecimientos educacionales DAEM</li><li>Gimnasio María Gallardo</li><li>Cierre Estadio Rubén Marcos</li><li>Más de 15 viviendas particulares</li><li>Cubierta multicancha Moyano (por iniciar)</li></ul></li>
+          <li data-i="1"><button type="button" class="comuna"><b>Purranque</b><span>8 obras</span></button><ul><li>Centro de Día para Adultos Mayores</li><li>Hogar Protegido y colector</li><li>Casa Cultural (en ejecución)</li><li>Local comercial y patio constructor Ferretería Climent</li><li>Centro comunitario Villa Los Aromos</li><li>Cocina Edificio Consistorial</li><li>Pavimentos y baños Hospital Purranque</li><li>Bodega de residuos Hospital Purranque</li></ul></li>
+          <li data-i="2"><button type="button" class="comuna"><b>Río Negro</b><span>3 obras</span></button><ul><li>Escuela Río Negro</li><li>Área verde Hubach y paraderos</li><li>Portones Hospital Río Negro</li></ul></li>
+          <li data-i="3"><button type="button" class="comuna"><b>San Juan de la Costa</b><span>1 obra</span></button><ul><li>Plaza y multicancha Sector Fundación (en ejecución)</li></ul></li>
+          <li data-i="4"><button type="button" class="comuna"><b>Puerto Octay</b><span>1 obra</span></button><ul><li>Planta elevadora Los Héroes</li></ul></li>
+          <li data-i="5"><button type="button" class="comuna"><b>Paso Cardenal Samoré</b><span>1 obra</span></button><ul><li>Sitio de inspección de camiones (diseño)</li></ul></li>
+          <li data-i="6"><button type="button" class="comuna"><b>Río Bueno</b><span>1 obra</span></button><ul><li>Central Rucatayo: polipasto y portones</li></ul></li>
+          <li data-i="7"><button type="button" class="comuna"><b>La Unión</b><span>2 obras</span></button><ul><li>Laboratorio Colun</li><li>Pavimentación SERVIU acceso ACHS (en ejecución)</li></ul></li>
+          <li data-i="8"><button type="button" class="comuna"><b>Valdivia</b><span>2 obras</span></button><ul><li>Edificio Picarte 566 (en ejecución)</li><li>Cierre CAM Valdivia</li></ul></li>
+          <li data-i="9"><button type="button" class="comuna"><b>Puerto Varas</b><span>2 obras</span></button><ul><li>Plaza Loma VI</li><li>Techumbre oficinas Tattersall</li></ul></li>
+          <li data-i="10"><button type="button" class="comuna"><b>Puerto Montt</b><span>6 obras</span></button><ul><li>Automotoras GM, BYD, Peugeot, JMC y SsangYong</li><li>Remodelación Autocastillo</li></ul></li>
+          <li data-i="11"><button type="button" class="comuna"><b>Calbuco</b><span>3 obras</span></button><ul><li>Biblioteca Pública</li><li>Agua potable y alcantarillado Aguas Azules</li><li>APR Pargua</li></ul></li>
+          <li data-i="12"><button type="button" class="comuna"><b>Castro</b><span>3 obras</span></button><ul><li>Paseo Costanero</li><li>Jardín Infantil Inés de Bazán (en ejecución)</li><li>Automotora GM Castro</li></ul></li>
+          <li data-i="13"><button type="button" class="comuna"><b>Quellón</b><span>1 obra</span></button><ul><li>Paraderos residenciales</li></ul></li>
+        </ol>
+      </div>
+      <div class="mapa-svg"><svg viewBox="-60 0 440 640" role="img" aria-labelledby="mapa-t"><title id="mapa-t">Mapa de obras de Navinco en el sur de Chile</title><defs><linearGradient id="mar" x1="0" x2="1"><stop offset="0" stop-color="var(--mar)"/><stop offset="1" stop-color="var(--mar)" stop-opacity="0"/></linearGradient></defs><rect x="-60" y="0" width="140" height="640" fill="url(#mar)"/><text x="-44" y="330" class="mar-t" transform="rotate(-90 -44 330)">Océano Pacífico</text><g class="pin" data-i="0" tabindex="0" role="button" aria-label="Osorno: más de 100 obras"><circle cx="149.8" cy="165.6" r="17.2"/><text x="172.0" y="169.6" text-anchor="start">Osorno</text></g><g class="pin" data-i="1" tabindex="0" role="button" aria-label="Purranque: 8 obras"><circle cx="146.4" cy="223.2" r="12.4"/><text x="129.0" y="227.2" text-anchor="end">Purranque</text></g><g class="pin" data-i="2" tabindex="0" role="button" aria-label="Río Negro: 3 obras"><circle cx="137.3" cy="202.3" r="8.4"/><text x="123.9" y="206.3" text-anchor="end">Río Negro</text></g><g class="pin" data-i="3" tabindex="0" role="button" aria-label="San Juan de la Costa: 1 obra"><circle cx="112.9" cy="161.5" r="6.8"/><text x="101.1" y="165.5" text-anchor="end">San Juan de la Costa</text></g><g class="pin" data-i="4" tabindex="0" role="button" aria-label="Puerto Octay: 1 obra"><circle cx="182.3" cy="232.9" r="6.8"/><text x="194.1" y="236.9" text-anchor="start">Puerto Octay</text></g><g class="pin" data-i="5" tabindex="0" role="button" aria-label="Paso Cardenal Samoré: 1 obra"><circle cx="301.6" cy="192.1" r="6.8"/><text x="289.8" y="196.1" text-anchor="end">Paso Cardenal Samoré</text></g><g class="pin" data-i="6" tabindex="0" role="button" aria-label="Río Bueno: 1 obra"><circle cx="172.6" cy="124.9" r="6.8"/><text x="184.4" y="128.9" text-anchor="start">Río Bueno</text></g><g class="pin" data-i="7" tabindex="0" role="button" aria-label="La Unión: 2 obras"><circle cx="156.2" cy="117.8" r="7.6"/><text x="143.6" y="121.8" text-anchor="end">La Unión</text></g><g class="pin" data-i="8" tabindex="0" role="button" aria-label="Valdivia: 2 obras"><circle cx="135.3" cy="36.4" r="7.6"/><text x="122.7" y="40.4" text-anchor="end">Valdivia</text></g><g class="pin" data-i="9" tabindex="0" role="button" aria-label="Puerto Varas: 2 obras"><circle cx="169.4" cy="292.4" r="7.6"/><text x="182.0" y="296.4" text-anchor="start">Puerto Varas</text></g><g class="pin" data-i="10" tabindex="0" role="button" aria-label="Puerto Montt: 6 obras"><circle cx="174.6" cy="317.9" r="7.6"/><text x="187.2" y="321.9" text-anchor="start">Puerto Montt</text></g><g class="pin" data-i="11" tabindex="0" role="button" aria-label="Calbuco: 3 obras"><circle cx="150.2" cy="368.9" r="8.4"/><text x="163.6" y="372.9" text-anchor="start">Calbuco</text></g><g class="pin" data-i="12" tabindex="0" role="button" aria-label="Castro: 3 obras"><circle cx="69.3" cy="489.6" r="8.4"/><text x="55.9" y="493.6" text-anchor="end">Castro</text></g><g class="pin" data-i="13" tabindex="0" role="button" aria-label="Quellón: 1 obra"><circle cx="87.3" cy="598.4" r="6.8"/><text x="75.5" y="602.4" text-anchor="end">Quellón</text></g></svg></div>
+    </div>
+  </section>
+
+  <section id="casas">
+    <div class="marco">
+      <div class="titulo-seccion">
+        <span class="etiqueta">Casas</span>
+        <h2>Viviendas a la medida</h2>
+        <p>También construimos casas particulares, del proyecto de arquitectura a la entrega llave en mano.</p>
+      </div>
+      <div class="casas">
+        <figure class="casa-grande"><img src="img/casa-frente.jpg" alt="Casa de dos pisos terminada con revestimiento de piedra, patio de acceso adoquinado y pileta" loading="lazy" width="1600" height="1200"><figcaption>Vivienda de dos pisos, terminada</figcaption></figure>
+        <figure><img src="img/casa-acceso.jpg" alt="Misma casa vista desde el jardín con cerco de madera" loading="lazy" width="1600" height="1200"><figcaption>Acceso y jardín</figcaption></figure>
+        <figure><img src="img/casa-jardin.jpg" alt="Fachada posterior de la casa con amplio prado" loading="lazy" width="1320" height="1169"><figcaption>Fachada posterior</figcaption></figure>
+        <figure><img src="img/casa-dron-1.jpg" alt="Vista aérea de la misma casa durante la etapa final de obra" loading="lazy" width="1280" height="960"><figcaption>Vista aérea, etapa final de obra</figcaption></figure>
+        <figure><img src="img/casa-render-1.jpg" alt="Render de casa de un piso con techos a dos aguas" loading="lazy" width="1600" height="900"><figcaption>Proyecto · render</figcaption></figure>
+        <figure><img src="img/casa-render-2.jpg" alt="Render de casa con terraza y quincho" loading="lazy" width="1600" height="900"><figcaption>Proyecto · render</figcaption></figure>
+        <figure><img src="img/casa-render-3.jpg" alt="Renders de casa moderna de volúmenes blancos y madera" loading="lazy" width="1242" height="1140"><figcaption>Proyecto · render</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="mandantes-sec">
+    <div class="marco">
+      <div class="titulo-seccion">
+        <span class="etiqueta">Mandantes</span>
+        <h2>Han confiado en nosotros</h2>
+        <p>Trabajamos con instituciones públicas y empresas privadas de toda la región.</p>
+      </div>
+      <div class="grupos">
+        <div class="grupo"><h3>Municipalidades</h3><ul><li>Osorno</li><li>Purranque</li><li>Puerto Octay</li><li>Puerto Varas</li><li>Río Negro</li><li>San Juan de la Costa</li><li>Calbuco</li><li>Castro</li><li>Quellón</li></ul></div>
+        <div class="grupo"><h3>Servicios públicos</h3><ul><li>Gobierno Regional de Los Lagos</li><li>JUNJI</li><li>Servicio de Salud Osorno</li><li>Hospital Base San José de Osorno</li><li>Hospital de Purranque</li><li>Ministerio de las Culturas, las Artes y el Patrimonio</li><li>Delegación Presidencial Provincial de Osorno</li><li>DAEM Osorno</li></ul></div>
+        <div class="grupo"><h3>Energía e industria</h3><ul><li>Statkraft</li><li>Gasco</li><li>Lácteos Osorno</li><li>Hormisur</li><li>Suralis</li><li>Agrícola Lircay</li><li>Constructora Sudamericana</li></ul></div>
+        <div class="grupo"><h3>Comercio y automotoras</h3><ul><li>Automotriz Guillermo Morales</li><li>Difor</li><li>Comercial Climent</li><li>Ferretería Hess y Buschmann</li><li>Blue Express</li><li>Empresas Tattersall</li><li>Motoaventura</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="empresa">
+    <div class="marco empresa">
+      <div>
+        <div class="titulo-seccion" style="margin-bottom:28px">
+          <span class="etiqueta">Empresa</span>
+          <h2>Ingeniería y construcción con base en Osorno</h2>
+        </div>
+        <p>Navinco Ingeniería y Construcción SpA nació en Osorno en 2015. Construimos para el Estado y para privados en la Región de Los Lagos, con un equipo propio de más de 100 personas entre profesionales, supervisores, trabajadores de obra, prevención de riesgos y maquinaria. Somos contratistas vigentes de SERVIU (Registro Nacional de Contratistas MINVU, 4.ª categoría en A1, A2, B1 y B2), contratistas autorizados clase B de Suralis para arranques de agua potable y uniones domiciliarias, y proveedores del Estado en Mercado Público.</p>
+        <p>Nos enfocamos en lo que nuestros mandantes necesitan: calidad en materiales y procedimientos, precios competitivos y cumplimiento de plazos, siempre bajo la normativa de seguridad vigente.</p>
+        <div class="pilares">
+          <div class="pilar"><b>Calidad</b><span>Materiales y procesos con garantía.</span></div>
+          <div class="pilar"><b>Seguridad</b><span>Prevención de riesgos en cada faena.</span></div>
+          <div class="pilar"><b>Plazos</b><span>Planificación y control de obra.</span></div>
+        </div>
+        <div class="firma">
+          <b>Rubén Navia Toledo</b>
+          <span>Ingeniero Civil · Gerente General</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cotiza" class="cotiza-sec">
+    <div class="marco">
+      <div class="titulo-seccion">
+        <span class="etiqueta">Cotiza</span>
+        <h2>Cotiza tu proyecto con nosotros</h2>
+        <p>Del diseño a la entrega. Cuéntanos qué necesitas y te preparamos una propuesta.</p>
+      </div>
+      <div class="tipos">
+        <a class="tipo" href="#contacto"><i>01</i><b>Proyectos habitacionales</b><span>Casas particulares y conjuntos de viviendas, llave en mano.</span></a>
+        <a class="tipo" href="#contacto"><i>02</i><b>Locales comerciales</b><span>Automotoras, salas de venta, oficinas y galpones.</span></a>
+        <a class="tipo" href="#contacto"><i>03</i><b>Restauraciones</b><span>Recuperación de inmuebles patrimoniales y edificios en uso.</span></a>
+        <a class="tipo" href="#contacto"><i>04</i><b>Obras públicas</b><span>Ejecución de licitaciones para municipios y servicios del Estado.</span></a>
+        <a class="tipo" href="#contacto"><i>05</i><b>Obras civiles</b><span>Redes, arranques AP y uniones UD (autorizados Suralis), pavimentos, plazas y urbanización.</span></a>
+        <a class="tipo" href="#contacto"><i>06</i><b>Ingeniería</b><span>Cálculo, especialidades, presupuestos y oficina técnica.</span></a>
+        <a class="tipo" href="#contacto"><i>07</i><b>Arquitectura</b><span>Anteproyecto, proyecto y permisos de edificación.</span></a>
+        <a class="tipo" href="#contacto"><i>08</i><b>Construcción</b><span>Ejecución de obra con equipo propio, prevención y maquinaria.</span></a>
+      </div>
+      <div class="pasos">
+        <div class="paso"><b>1. Escríbenos</b>Envía qué quieres construir, dónde y, si tienes, planos o fotos del terreno.</div>
+        <div class="paso"><b>2. Visita a terreno</b>Coordinamos una visita para revisar el lugar y aclarar el alcance.</div>
+        <div class="paso"><b>3. Propuesta</b>Te enviamos presupuesto y plazo de ejecución.</div>
+      </div>
+      <div class="cotiza-cta"><a class="btn btn-primario" href="#contacto">Pedir cotización</a></div>
+    </div>
+  </section>
+
+  <section id="trabaja" class="trabaja-sec">
+    <div class="marco">
+      <div class="titulo-seccion">
+        <span class="etiqueta">Súmate</span>
+        <h2>¿Quieres trabajar con nosotros?</h2>
+        <p>Buscamos personas y empresas que compartan nuestra forma de trabajar: seguridad, calidad y cumplimiento.</p>
+      </div>
+      <div class="sumate">
+        <article class="sum">
+          <span class="etiqueta">Personas</span>
+          <h3>Envíanos tu currículum</h3>
+          <p>Profesionales, supervisores, maestros, jornales y operadores de maquinaria para obras de Osorno a Chiloé.</p>
+          <div class="sum-dato"><span class="valor">contacto@navinco.cl</span><button class="copiar" type="button" data-copiar="contacto@navinco.cl">Copiar</button></div>
+          <p class="sum-nota">Asunto: <b>Postulación – cargo y comuna</b>. Adjunta tu CV y certificados.</p>
+        </article>
+        <article class="sum">
+          <span class="etiqueta">Subcontratistas y proveedores</span>
+          <h3>Ofrece tus servicios</h3>
+          <p>Especialidades, arriendo de maquinaria, fletes y materiales. Te sumamos a nuestro registro para próximas obras.</p>
+          <div class="sum-dato"><span class="valor">contacto@navinco.cl</span><button class="copiar" type="button" data-copiar="contacto@navinco.cl">Copiar</button></div>
+          <p class="sum-nota">Asunto: <b>Subcontrato – especialidad</b>. Adjunta presentación, experiencia y certificados vigentes (F30, mutualidad).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto-sec">
+    <div class="marco contacto">
+      <div>
+        <h2>Conversemos su proyecto</h2>
+        <p>Escríbanos o llámenos para cotizar una obra o coordinar una visita a terreno.</p>
+      </div>
+      <div class="canales">
+        <div class="canal"><span class="etiqueta">Correo</span><a href="mailto:contacto@navinco.cl" id="dato-correo">contacto@navinco.cl</a><button class="copiar" type="button" data-copiar="contacto@navinco.cl" id="copiar-correo">Copiar</button></div>
+        <div class="canal"><span class="etiqueta">Teléfono</span><a href="tel:+56977764784" id="dato-fono">+56 9 7776 4784</a><button class="copiar" type="button" data-copiar="+56977764784" id="copiar-fono">Copiar</button></div>
+        <div class="canal"><span class="etiqueta">LinkedIn</span><a href="https://www.linkedin.com/company/navinco" target="_blank" rel="noopener">linkedin.com/company/navinco</a><span></span></div>
+        <div class="canal"><span class="etiqueta">Oficina</span><span class="valor">Freire 1235, Osorno</span><span></span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="marco">
+    <span>Navinco Ingeniería y Construcción SpA · RUT 76.516.765-5</span>
+    <span>Freire 1235, Osorno, Chile · <a href="https://www.linkedin.com/company/navinco" target="_blank" rel="noopener">LinkedIn</a> · <a href="#trabaja">Trabaja con nosotros</a></span>
+  </div>
+</footer>
+<a class="wsp" href="https://wa.me/56977764784" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+
+<dialog class="visor" aria-label="Fotos de la obra">
+  <div class="visor-caja">
+    <button type="button" class="visor-btn visor-cerrar" aria-label="Cerrar">✕</button>
+    <img alt="">
+    <button type="button" class="visor-btn visor-ant" aria-label="Foto anterior">‹</button>
+    <button type="button" class="visor-btn visor-sig" aria-label="Foto siguiente">›</button>
+    <div class="visor-pie"><div><b class="visor-titulo"></b><br><span class="visor-cap" style="font-family:var(--f-texto);font-size:14px"></span></div><span class="visor-num"></span></div>
+  </div>
+</dialog>
+<script>
+document.querySelectorAll('.copiar').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = b.getAttribute('data-copiar');
+    var ok = function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1800); };
+    try {
+      navigator.clipboard.writeText(t).then(ok, function(){ seleccionar(b); });
+    } catch(e){ seleccionar(b); }
+  });
+});
+function seleccionar(b){
+  var v = b.previousElementSibling; var r = document.createRange(); r.selectNodeContents(v);
+  var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+
+// Antes y después
+document.querySelectorAll('.ad-visor').forEach(function(v){var r=v.querySelector('input');r.addEventListener('input',function(){v.style.setProperty('--pos',r.value+'%')})});
+// Filtros de obras
+document.querySelectorAll('.filtro').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.filtro').forEach(function(x){x.classList.toggle('activo',x===b)});
+    var f=b.getAttribute('data-f');
+    document.querySelectorAll('.obra').forEach(function(o){o.hidden=!(f==='todas'||o.getAttribute('data-tipo')===f)});
+  });
+});
+// Mapa de obras
+function abrirComuna(i,desdeMapa){
+  document.querySelectorAll('.comunas>li').forEach(function(li){li.classList.toggle('abierta',li.getAttribute('data-i')===String(i)&&!(li.classList.contains('abierta')&&!desdeMapa))});
+  document.querySelectorAll('.pin').forEach(function(p){p.classList.toggle('activo',p.getAttribute('data-i')===String(i))});
+  if(desdeMapa){var li=document.querySelector('.comunas>li[data-i="'+i+'"]'); if(li&&window.innerWidth<860) li.scrollIntoView({block:'nearest'});}
+}
+document.querySelectorAll('.comunas>li').forEach(function(li){li.querySelector('.comuna').addEventListener('click',function(){abrirComuna(li.getAttribute('data-i'),false)})});
+document.querySelectorAll('.pin').forEach(function(p){
+  p.addEventListener('click',function(){abrirComuna(p.getAttribute('data-i'),true)});
+  p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirComuna(p.getAttribute('data-i'),true)}});
+});
+abrirComuna(0,true);
+// Cifras que cuentan y aparición suave
+(function(){
+  var quieto=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(quieto||!('IntersectionObserver' in window)) return;
+  var cifras=[{el:document.querySelectorAll('.dato b')[0],fin:140,fmt:function(n){return '+'+n+' obras'}},{el:document.querySelectorAll('.dato b')[1],fin:100,fmt:function(n){return '+'+n+' personas'}},{el:document.querySelectorAll('.dato b')[2],fin:10000,fmt:function(n){return '+$'+n.toLocaleString('es-CL')+' millones'}}];
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+    cifras.forEach(function(c){if(!c.el)return;var t0=null;function paso(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200);c.el.textContent=c.fmt(Math.round(c.fin*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(paso)}requestAnimationFrame(paso)});
+  })},{threshold:.4});
+  var fr=document.querySelector('.franja'); if(fr) io.observe(fr);
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io2.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.titulo-seccion,.obra,.reg,.sum,.noticia,.tipo').forEach(function(el){el.classList.add('revela');io2.observe(el)});
+})();
+
+// Galería por obra
+(function(){
+  var d=document.querySelector('.visor'); if(!d||!d.showModal) return;
+  var img=d.querySelector('img'),tit=d.querySelector('.visor-titulo'),cap=d.querySelector('.visor-cap'),num=d.querySelector('.visor-num');
+  var fotos=[],i=0;
+  function ver(){var f=fotos[i];img.src=f[0];img.alt=f[1];cap.textContent=f[1];num.textContent=(i+1)+' / '+fotos.length;}
+  function mover(k){i=(i+k+fotos.length)%fotos.length;ver();}
+  document.querySelectorAll('.obra').forEach(function(o){
+    var b=o.querySelector('.abrir-galeria'); if(!b) return;
+    b.addEventListener('click',function(){
+      fotos=o.getAttribute('data-fotos').split(';').map(function(x){return x.split('|')});
+      i=0; tit.textContent=o.querySelector('h3').textContent;
+      if(fotos.length<2) d.setAttribute('data-uno',''); else d.removeAttribute('data-uno');
+      ver(); d.showModal();
+    });
+  });
+  d.querySelector('.visor-cerrar').addEventListener('click',function(){d.close()});
+  d.querySelector('.visor-ant').addEventListener('click',function(){mover(-1)});
+  d.querySelector('.visor-sig').addEventListener('click',function(){mover(1)});
+  d.addEventListener('click',function(e){if(e.target===d) d.close()});
+  d.addEventListener('keydown',function(e){if(e.key==='ArrowRight')mover(1);if(e.key==='ArrowLeft')mover(-1)});
+  var x0=null; img.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  img.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)mover(dx<0?1:-1);x0=null});
+})();
+</script>
+</body>
+</html>
