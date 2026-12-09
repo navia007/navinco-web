@@ -75,11 +75,13 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.0
 
 /* Franja de datos */
 .franja{background:var(--gris);color:var(--blanco)}
-.franja .marco{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding-block:0}
+.franja .marco{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding-block:0}
 .dato{padding:22px 20px;border-left:1px solid rgba(255,255,255,.18)}
 .dato:first-child{border-left:0;padding-left:0}
 .dato b{display:block;font-family:var(--f-display);font-size:22px;font-weight:700;font-stretch:105%}
 .dato span{font-size:14px;color:#DCE2E5}
+.dato-reg b{color:#FFB48A}
+@media (min-width:861px) and (max-width:1180px){.dato{padding:20px 14px}.dato b{font-size:19px}}
 @media (max-width:860px){.franja .marco{grid-template-columns:1fr 1fr}.dato{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.18)}.dato:nth-child(-n+2){border-top:0}.dato:nth-child(3){grid-column:1/-1}}
 
 /* Secciones */
@@ -396,6 +398,8 @@ footer .marco{display:flex;flex-wrap:wrap;justify-content:space-between;align-it
       <div class="dato"><b>+140 obras</b><span>Terminadas desde 2015, públicas y privadas</span></div>
       <div class="dato"><b>+100 personas</b><span>Equipo propio en obra y oficina</span></div>
       <div class="dato"><b>+$10.000 millones</b><span>Vendidos en los últimos 10 años</span></div>
+      <div class="dato dato-reg"><b>SERVIU 4.ª&nbsp;categoría</b><span>Contratista vigente MINVU</span></div>
+      <div class="dato dato-reg"><b>Suralis Clase&nbsp;B</b><span>Contratista autorizado AP y UD</span></div>
     </div>
   </div>
 
